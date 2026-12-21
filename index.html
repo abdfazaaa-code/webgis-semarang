@@ -5,130 +5,212 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Analisis Spasial Perbandingan Persebaran Coffee Shop dan Bar/Club di Kota Semarang Menggunakan Sistem
-        Informasi Geografis - Abdullah Faza</title>
+        Informasi Geografis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
+        :root {
+            --navy: #0f172a;
+            --navy-mid: #1e293b;
+            --accent: #e11d48;
+            --primary: #2563eb;
+            --bg-soft: #f8fafc;
+            --border-soft: #e2e8f0;
+        }
+
         html {
             scroll-behavior: smooth;
         }
 
         body {
-            background-color: #f4f6f9;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #2c3e50;
+            background-color: var(--bg-soft);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #1e293b;
+            line-height: 1.65;
         }
 
+        /* Navbar Minimalis */
         .navbar {
-            background-color: #162447;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            background-color: rgba(15, 23, 42, 0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0.8rem 0;
         }
 
+        .navbar .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+            font-size: 0.92rem;
+            padding: 0.5rem 0.9rem !important;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .navbar .nav-link:hover {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Hero */
         .hero {
-            background: linear-gradient(135deg, #162447 0%, #1f4068 60%, #1b1b2f 100%);
-            color: white;
-            padding: 80px 0 70px;
+            background: radial-gradient(circle at top right, #1e3a8a 0%, #0f172a 55%, #020617 100%);
+            color: #ffffff;
+            padding: 76px 0 68px;
         }
 
-        .card-custom {
-            border: none;
-            border-radius: 14px;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(225, 29, 72, 0.16);
+            color: #fda4af;
+            border: 1px solid rgba(225, 29, 72, 0.35);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 999px;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.5rem, 3vw, 2.35rem);
+            font-weight: 800;
+            line-height: 1.3;
+            letter-spacing: -0.02em;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* Cards */
+        .card-modern {
             background: #ffffff;
+            border: 1px solid var(--border-soft);
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .card-custom:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        .card-modern:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
         }
 
         .stat-card {
-            border-left: 4px solid #e43f5a;
+            border-top: 3px solid var(--accent);
         }
 
         .stat-card.blue {
-            border-left-color: #1f4068;
-        }
-
-        .stat-card.green {
-            border-left-color: #198754;
+            border-top-color: var(--primary);
         }
 
         .stat-card.amber {
-            border-left-color: #f59e0b;
+            border-top-color: #f59e0b;
         }
 
-        .map-wrapper {
+        .stat-card.green {
+            border-top-color: #10b981;
+        }
+
+        .section-heading {
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--navy);
+        }
+
+        .section-sub {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        /* Map Tabs & Controls */
+        .theme-tabs-wrap {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            gap: 8px;
+            padding-bottom: 6px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @media (min-width: 992px) {
+            .theme-tabs-wrap {
+                justify-content: center;
+                flex-wrap: wrap;
+                overflow-x: visible;
+            }
+        }
+
+        .theme-btn {
+            white-space: nowrap;
+            border: 1px solid var(--border-soft);
             background: #ffffff;
-            padding: 20px;
-            border-radius: 14px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            color: #334155;
+            font-weight: 600;
+            font-size: 0.875rem;
+            padding: 8px 16px;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .theme-btn:hover {
+            border-color: var(--navy);
+            color: var(--navy);
+        }
+
+        .theme-btn.active {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+        }
+
+        .map-shell {
+            background: #ffffff;
+            border: 1px solid var(--border-soft);
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+        }
+
+        .map-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
         }
 
         #leaflet-map {
             width: 100%;
-            height: 580px;
+            height: 540px;
             border-radius: 12px;
-            border: 1px solid #dee2e6;
+            border: 1px solid var(--border-soft);
             z-index: 1;
-        }
-
-        /* Membuat basemap OpenStreetMap abu-abu bersih agar poligon lebih kontras */
-        .leaflet-tile-pane {
-            filter: grayscale(85%) brightness(105%) contrast(95%);
         }
 
         @media (max-width: 768px) {
             #leaflet-map {
-                height: 420px;
+                height: 390px;
+            }
+
+            .hero {
+                padding: 52px 0 48px;
             }
         }
 
-        .nav-pills .nav-link.active {
-            background-color: #1f4068;
-            color: #ffffff;
-        }
-
-        .nav-pills .nav-link {
-            color: #1f4068;
-            font-weight: 500;
-            border: 1px solid #d0d7de;
-            background-color: #ffffff;
-        }
-
-        .section-title {
-            position: relative;
-            margin-bottom: 2rem;
-        }
-
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 60px;
-            height: 4px;
-            background: #e43f5a;
-            margin-top: 8px;
-            border-radius: 2px;
-        }
-
-        .table-custom th {
-            background-color: #162447;
-            color: #ffffff;
-            font-weight: 600;
-            border: none;
-        }
-
-        /* Label Nama Kecamatan */
         .kecamatan-label {
             background: rgba(255, 255, 255, 0.92);
-            border: 1px solid rgba(0, 0, 0, 0.18);
-            border-radius: 5px;
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
-            color: #111;
+            border: 1px solid rgba(15, 23, 42, 0.16);
+            border-radius: 4px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+            color: #0f172a;
             font-size: 10px;
-            font-weight: 600;
+            font-weight: 700;
             padding: 1px 5px;
             white-space: nowrap;
         }
@@ -137,74 +219,100 @@
             display: none;
         }
 
-        /* Kartu Legenda */
         .legend-card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(4px);
-            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(6px);
+            padding: 12px 14px;
             border-radius: 10px;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
-            font-size: 12px;
-            line-height: 1.5;
-            color: #333;
-            max-width: 230px;
+            border: 1px solid rgba(15, 23, 42, 0.1);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+            font-size: 11.5px;
+            line-height: 1.45;
+            color: #1e293b;
+            max-width: 215px;
         }
 
         .legend-card h6 {
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 700;
-            margin-bottom: 4px;
-            color: #162447;
-        }
-
-        .legend-subtitle {
-            font-size: 10.5px;
-            color: #6c757d;
-            margin-bottom: 10px;
-            line-height: 1.35;
+            margin-bottom: 2px;
+            color: var(--navy);
         }
 
         .legend-item {
             display: flex;
             align-items: center;
             gap: 8px;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
         }
 
         .legend-color {
-            width: 16px;
-            height: 16px;
+            width: 15px;
+            height: 15px;
             border-radius: 3px;
             flex-shrink: 0;
-            border: 1px solid rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(0, 0, 0, 0.18);
         }
 
-        .legend-subtext {
-            font-size: 10px;
-            color: #6c757d;
-            display: block;
-            line-height: 1.1;
+        /* Detail Panel */
+        .detail-panel {
+            background: var(--bg-soft);
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 16px;
+            height: 100%;
+        }
+
+        .detail-metric {
+            background: #ffffff;
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        /* Table */
+        .table-modern th {
+            background-color: var(--navy);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            border: none;
+            white-space: nowrap;
+        }
+
+        .table-modern td {
+            font-size: 0.875rem;
+            vertical-align: middle;
+        }
+
+        .table-modern tbody tr {
+            cursor: pointer;
         }
     </style>
 </head>
 
 <body>
-    <!-- Navbar -->
+    <!-- Navbar Minimalis (Tanpa Teks Brand) -->
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="#beranda">
-                <i class="bi bi-map-fill me-2 text-warning"></i>SIG KOTA SEMARANG
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <a class="navbar-brand p-0 m-0" href="#beranda" aria-label="Beranda"></a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
+                <ul class="navbar-nav ms-auto gap-1">
                     <li class="nav-item"><a class="nav-link" href="#beranda">Beranda</a></li>
                     <li class="nav-item"><a class="nav-link" href="#pendahuluan">Pendahuluan</a></li>
                     <li class="nav-item"><a class="nav-link" href="#peta-digital">Peta Tematik</a></li>
                     <li class="nav-item"><a class="nav-link" href="#analisis">Hasil Analisis</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#referensi">Referensi SINTA</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#referensi">Referensi</a></li>
                 </ul>
             </div>
         </div>
@@ -213,80 +321,81 @@
     <!-- Hero -->
     <header id="beranda" class="hero text-center">
         <div class="container">
-            <span class="badge bg-danger mb-3 px-3 py-2 rounded-pill">
-                Penelitian Geografi Perkotaan & Sistem Informasi Geografis
-            </span>
-            <h1 class="display-6 fw-bold mb-3">
-                Analisis Spasial Perbandingan Persebaran Coffee Shop dan Bar/Club di Kota Semarang
+            <div class="hero-badge mb-3">
+                <i class="bi bi-globe-asia-australia"></i>
+                Penelitian Geografi Perkotaan &amp; Sistem Informasi Geografis
+            </div>
+            <h1 class="mb-3">
+                Analisis Spasial Perbandingan Persebaran Coffee Shop dan Bar/Club di Kota Semarang Menggunakan Sistem
+                Informasi Geografis
             </h1>
-            <p class="lead mb-4 text-white-50 mx-auto" style="max-width: 800px;">
-                <strong class="text-white">Abdullah Faza</strong><br>
-                Program Studi Teknik Informatika, Fakultas Teknik dan Informatika, Universitas PGRI Semarang
+            <p class="mb-4 text-white-50 mx-auto" style="max-width: 780px; font-size: 0.96rem;">
+                <strong class="text-white">Abdullah Faza, Bambang Agus Herlambang, Ahmad Khoirul Anam</strong><br>
+                Jurusan Informatika, Fakultas Teknik dan Informatika &bull; UPT TIK Universitas PGRI Semarang
             </p>
             <div class="d-flex justify-content-center gap-2 flex-wrap">
-                <a href="#peta-digital" class="btn btn-warning btn-lg fw-semibold px-4 text-dark">
-                    <i class="bi bi-geo-alt-fill me-1"></i> Eksplorasi Peta Spasial
+                <a href="#peta-digital" class="btn btn-warning fw-bold px-4 py-2 text-dark rounded-3">
+                    <i class="bi bi-map me-1"></i> Eksplorasi Peta Interaktif
                 </a>
-                <a href="#analisis" class="btn btn-outline-light btn-lg px-4">
-                    <i class="bi bi-bar-chart-fill me-1"></i> Lihat Ringkasan Data
+                <a href="#analisis" class="btn btn-outline-light fw-semibold px-4 py-2 rounded-3">
+                    <i class="bi bi-bar-chart-line me-1"></i> Lihat Data 16 Kecamatan
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- Pendahuluan -->
+    <!-- 1. Pendahuluan -->
     <section id="pendahuluan" class="py-5">
         <div class="container">
-            <div class="row mb-4">
-                <div class="col-lg-12">
-                    <h2 class="fw-bold section-title">1. Latar Belakang & Ruang Lingkup Penelitian</h2>
-                    <p class="text-secondary">
-                        Perkembangan kawasan perkotaan modern ditandai oleh pergeseran pola aktivitas komersial dan gaya
-                        hidup (<em>lifestyle</em>) masyarakat urban. Kota Semarang sebagai ibu kota Provinsi Jawa Tengah
-                        mengalami pesatnya perkembangan fasilitas rekreasi atau ruang ketiga (<em>third place</em>),
-                        khususnya <strong>coffee shop</strong> serta tempat hiburan malam (<strong>bar/club</strong>).
-                    </p>
-                    <p class="text-secondary">
-                        Meskipun sama-sama berfungsi sebagai sarana komersial rekreasi, kedua jenis usaha ini memiliki
-                        orientasi keruangan dan gaya aglomerasi yang sangat berbeda. Pertumbuhan masif ini memicu
-                        potensi benturan penggunaan lahan (<em>land use conflict</em>) dan ketimpangan spasial yang
-                        memerlukan analisis berbasis <strong>Sistem Informasi Geografis (SIG)</strong>.
-                    </p>
-                </div>
+            <div class="mb-4">
+                <h2 class="section-heading h3 mb-2">1. Latar Belakang &amp; Ruang Lingkup Penelitian</h2>
+                <p class="section-sub mb-2">
+                    Pertumbuhan <strong>coffee shop</strong> (KBLI 56303–56304) sebagai ruang ketiga (<em>third
+                        place</em>) siang hari dan tempat hiburan malam <strong>bar/club</strong> (KBLI 56301–56302) di
+                    Kota Semarang mencerminkan dinamika ruang komersial perkotaan yang melayani aktivitas sosial
+                    berbeda.
+                </p>
+                <p class="section-sub mb-0">
+                    Penelitian ini memetakan dan membandingkan persebaran spasial <strong>235 coffee shop</strong> dan
+                    <strong>34 bar/club</strong> pada 16 kecamatan Kota Semarang bersama variabel pendukung berupa
+                    <strong>349 hotel</strong>, <strong>56 perguruan tinggi</strong>, serta <strong>1.722.421
+                        jiwa</strong> penduduk BPS menggunakan Sistem Informasi Geografis (SIG).
+                </p>
             </div>
 
-            <div class="row g-4">
+            <div class="row g-3">
                 <div class="col-md-6">
-                    <div class="card card-custom h-100 p-4">
-                        <h4 class="fw-bold text-primary mb-3"><i class="bi bi-bullseye me-2"></i>Research Gap & Novelty
-                        </h4>
-                        <p class="small text-secondary">
-                            <strong>Research Gap:</strong> Belum terdapat penelitian spasial komparatif yang memetakan
-                            dan membandingkan secara langsung pola aglomerasi, tingkat ko-lokasi, serta interaksi
-                            keruangan antara fasilitas gaya hidup siang (<em>coffee shop</em>) dengan rekreasi malam
-                            (<em>bar/club</em>) di tingkat kecamatan Kota Semarang.
+                    <div class="card-modern h-100 p-4">
+                        <h5 class="fw-bold text-primary mb-2"><i class="bi bi-bullseye me-2"></i>Research Gap &amp;
+                            Novelty</h5>
+                        <p class="small text-secondary mb-2">
+                            <strong>Research Gap:</strong> Kajian SIG di Indonesia umumnya hanya menganalisis satu jenis
+                            usaha dalam satu wilayah; perbandingan langsung antara hiburan siang (<em>coffee shop</em>)
+                            dan hiburan malam (<em>bar/club</em>) dalam satu kerangka spasial di Kota Semarang masih
+                            terbatas.
                         </p>
                         <p class="small text-secondary mb-0">
-                            <strong>Novelty:</strong> Mengintegrasikan data spasial 2025 dengan data kependudukan BPS
-                            menggunakan pemodelan <em>Graduated Symbology</em>, <em>Kernel Density Estimation
-                                (KDE)</em>,
-                            dan <em>Average Nearest Neighbor (ANN)</em>.
+                            <strong>Novelty:</strong> Mengintegrasikan analisis tingkat titik (<em>Average Nearest
+                                Neighbor</em> dan <em>Kernel Density Estimation</em>) untuk <em>coffee shop</em> dengan
+                            komparasi tingkat kecamatan (<em>Location Quotient</em>, indeks <em>dissimilarity</em>, dan
+                            korelasi peringkat Spearman) terhadap hotel, perguruan tinggi, dan penduduk BPS.
                         </p>
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <div class="card card-custom h-100 p-4">
-                        <h4 class="fw-bold text-success mb-3"><i class="bi bi-list-check me-2"></i>Tujuan & Metodologi
-                        </h4>
-                        <p class="small text-secondary">
-                            <strong>Tujuan Utama:</strong> Memetakan sebaran, membandingkan karakteristik spasial
-                            (kepadatan, jarak, pola pengelompokan), serta mengidentifikasi faktor penentu lokasi
-                            (<em>locational preference</em>) terhadap data demografi BPS.
+                    <div class="card-modern h-100 p-4">
+                        <h5 class="fw-bold text-success mb-2"><i class="bi bi-layers me-2"></i>Tahapan &amp; Metodologi
+                        </h5>
+                        <p class="small text-secondary mb-2">
+                            <strong>Tujuan Utama:</strong> Memetakan pola sebaran <em>coffee shop</em> dan
+                            <em>bar/club</em>, membandingkan kepadatan, konsentrasi relatif, irisan, serta keterpisahan
+                            wilayah keduanya, dan menelaah keterkaitannya dengan variabel pendukung tingkat kecamatan.
                         </p>
                         <p class="small text-secondary mb-0">
-                            <strong>Metodologi:</strong> Proyeksi WGS 84 / UTM Zone 49S, menggunakan SHP Batas
-                            Kecamatan Kota Semarang (LapakGIS, 2026), master data fasilitas komersial 2025, dan diolah
-                            menggunakan QGIS 3.x.
+                            <strong>Metodologi:</strong> Proyeksi WGS 84 (EPSG:4326) ke UTM Zona 49S (EPSG:32749)
+                            menggunakan poligon batas 16 kecamatan BIG (luas 380,08 km²), diolah pada <strong>QGIS
+                                3.38</strong>, visualisasi WebGIS Leaflet, dan komputasi statistik spasial dengan
+                            Python.
                         </p>
                     </div>
                 </div>
@@ -294,219 +403,264 @@
         </div>
     </section>
 
-    <!-- Peta Tematik Leaflet -->
+    <!-- 2. Peta Tematik Interaktif -->
     <section id="peta-digital" class="py-5 bg-white border-top border-bottom">
         <div class="container">
             <div class="text-center mb-4">
-                <h2 class="fw-bold">2. Hasil Digitasi dan Pemetaan Tematik</h2>
-                <p class="text-secondary">Pilih indikator di bawah untuk mengubah visualisasi choropleth Kota Semarang
-                </p>
+                <h2 class="section-heading h3 mb-1">2. Pemetaan Tematik Interaktif Kota Semarang</h2>
+                <p class="section-sub mb-0">Pilih indikator, cari kecamatan, ganti basemap, atau klik wilayah pada peta
+                    untuk melihat ringkasan lengkap.</p>
             </div>
 
-            <ul class="nav nav-pills justify-content-center mb-4 gap-2" id="mapThemeTabs">
-                <li class="nav-item">
-                    <button class="nav-link active" data-theme="coffee" type="button">
-                        <i class="bi bi-cup-hot me-1"></i> 1. Coffee Shop
-                    </button>
-                </li>
-                <li class="nav-item">
-                    <button class="nav-link" data-theme="bar" type="button">
-                        <i class="bi bi-music-note-beamed me-1"></i> 2. Bar/Club
-                    </button>
-                </li>
-                <li class="nav-item">
-                    <button class="nav-link" data-theme="penduduk" type="button">
-                        <i class="bi bi-people me-1"></i> 3. Penduduk BPS
-                    </button>
-                </li>
-                <li class="nav-item">
-                    <button class="nav-link" data-theme="hotel" type="button">
-                        <i class="bi bi-building me-1"></i> 4. Hotel
-                    </button>
-                </li>
-                <li class="nav-item">
-                    <button class="nav-link" data-theme="kampus" type="button">
-                        <i class="bi bi-mortarboard me-1"></i> 5. Perguruan Tinggi
-                    </button>
-                </li>
-            </ul>
+            <!-- Theme Switcher (Responsive Scroll on Mobile) -->
+            <div class="theme-tabs-wrap mb-3" id="mapThemeTabs">
+                <button class="theme-btn active" data-theme="coffee" type="button"><i class="bi bi-cup-hot me-1"></i>
+                    Coffee Shop (235)</button>
+                <button class="theme-btn" data-theme="bar" type="button"><i class="bi bi-music-note-beamed me-1"></i>
+                    Bar/Club (34)</button>
+                <button class="theme-btn" data-theme="penduduk" type="button"><i class="bi bi-people me-1"></i> Penduduk
+                    BPS</button>
+                <button class="theme-btn" data-theme="hotel" type="button"><i class="bi bi-building me-1"></i> Hotel
+                    (349)</button>
+                <button class="theme-btn" data-theme="kampus" type="button"><i class="bi bi-mortarboard me-1"></i>
+                    Perguruan Tinggi (56)</button>
+            </div>
 
-            <div class="map-wrapper">
-                <div id="map-desc" class="alert alert-info py-2 small mb-3">
+            <div class="map-shell">
+                <!-- Toolbar: Pencarian, Basemap, Reset Zoom -->
+                <div class="map-toolbar">
+                    <div class="d-flex flex-wrap gap-2 align-items-center">
+                        <div class="input-group input-group-sm" style="width: 230px;">
+                            <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                            <select id="kecamatanSearch" class="form-select form-select-sm" aria-label="Cari Kecamatan">
+                                <option value="">Cari &amp; fokus kecamatan...</option>
+                            </select>
+                        </div>
+                        <div class="input-group input-group-sm" style="width: 185px;">
+                            <span class="input-group-text bg-white"><i class="bi bi-map text-muted"></i></span>
+                            <select id="basemapSelect" class="form-select form-select-sm" aria-label="Pilih Basemap">
+                                <option value="light" selected>Basemap: Terang</option>
+                                <option value="dark">Basemap: Gelap</option>
+                                <option value="satellite">Basemap: Satelit</option>
+                                <option value="osm">Basemap: OSM Standar</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button id="resetZoomBtn" class="btn btn-sm btn-outline-dark fw-semibold" type="button">
+                        <i class="bi bi-arrows-fullscreen me-1"></i> Reset Zoom
+                    </button>
+                </div>
+
+                <div id="map-desc" class="alert alert-light border py-2 px-3 small mb-3">
                     Memuat data peta...
                 </div>
-                <div id="leaflet-map"></div>
-                <p class="small text-muted mt-2 mb-0">
-                    Legenda menunjukkan arti warna pada peta. Warna menggambarkan nilai indikator untuk tema yang sedang
-                    aktif per kecamatan di Kota Semarang.
-                </p>
+
+                <div class="row g-3">
+                    <div class="col-lg-8">
+                        <div id="leaflet-map"></div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="detail-panel" id="kecamatanDetailPanel">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge bg-dark">Ringkasan Wilayah</span>
+                                <small class="text-muted">Klik poligon peta</small>
+                            </div>
+                            <h5 class="fw-bold mb-1" id="detailTitle">Kota Semarang</h5>
+                            <p class="small text-muted mb-3" id="detailSubtitle">Klik salah satu kecamatan pada peta
+                                untuk melihat perbandingan 5 indikator secara langsung.</p>
+
+                            <div class="detail-metric">
+                                <span class="small text-secondary"><i class="bi bi-cup-hot me-1 text-primary"></i>
+                                    Coffee Shop</span>
+                                <strong id="detailCoffee">235 unit</strong>
+                            </div>
+                            <div class="detail-metric">
+                                <span class="small text-secondary"><i
+                                        class="bi bi-music-note-beamed me-1 text-danger"></i> Bar / Club</span>
+                                <strong id="detailBar">34 unit</strong>
+                            </div>
+                            <div class="detail-metric">
+                                <span class="small text-secondary"><i class="bi bi-building me-1 text-warning"></i>
+                                    Hotel</span>
+                                <strong id="detailHotel">349 unit</strong>
+                            </div>
+                            <div class="detail-metric">
+                                <span class="small text-secondary"><i class="bi bi-mortarboard me-1 text-success"></i>
+                                    Perguruan Tinggi</span>
+                                <strong id="detailKampus">56 institusi</strong>
+                            </div>
+                            <div class="detail-metric mb-0">
+                                <span class="small text-secondary"><i class="bi bi-people me-1 text-dark"></i> Penduduk
+                                    BPS</span>
+                                <strong id="detailPenduduk">1.722.421 jiwa</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Ringkasan Analisis -->
+    <!-- 3. Ringkasan Analisis & Tabel 16 Kecamatan -->
     <section id="analisis" class="py-5">
         <div class="container">
-            <h2 class="fw-bold section-title">3. Ringkasan Hasil Analisis & Perbandingan Spasial</h2>
+            <div class="mb-4">
+                <h2 class="section-heading h3 mb-1">3. Hasil Analisis &amp; Perbandingan Spasial</h2>
+                <p class="section-sub mb-0">Sintesis statistik spasial tingkat titik dan agregasi 16 kecamatan di Kota
+                    Semarang.</p>
+            </div>
 
+            <!-- 4 KPI Cards -->
             <div class="row g-3 mb-4">
                 <div class="col-md-3 col-sm-6">
-                    <div class="card card-custom stat-card h-100 p-3">
-                        <small class="text-secondary fw-semibold">PUSAT AGLOMERASI UTAMA</small>
+                    <div class="card-modern stat-card h-100 p-3">
+                        <small class="text-muted fw-bold">ZONA IRISAN UTAMA</small>
                         <h5 class="fw-bold mt-1 mb-1">Semarang Tengah</h5>
-                        <p class="small text-secondary mb-0">Konsentrasi tertinggi untuk <em>coffee shop</em> maupun
-                            <em>bar/club</em>.
-                        </p>
+                        <p class="small text-secondary mb-0">59 <em>coffee shop</em> (11,06/km², LQ 7,83) dan 9
+                            <em>bar/club</em> (1,69/km², LQ 8,26).</p>
                     </div>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <div class="card card-custom stat-card blue h-100 p-3">
-                        <small class="text-secondary fw-semibold">ZONA SEKUNDER COFFEE SHOP</small>
-                        <h5 class="fw-bold mt-1 mb-1">Semarang Selatan & Tembalang</h5>
-                        <p class="small text-secondary mb-0">Didorong kedekatan kawasan kampus, perkantoran, dan
-                            mobilitas harian.</p>
+                    <div class="card-modern stat-card blue h-100 p-3">
+                        <small class="text-muted fw-bold">POLA TITIK COFFEE SHOP</small>
+                        <h5 class="fw-bold mt-1 mb-1">ANN R = 0,434</h5>
+                        <p class="small text-secondary mb-0">Mengelompok signifikan pada 107 lokasi unik (z =
+                            &minus;11,20; p &lt; 0,001).</p>
                     </div>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <div class="card card-custom stat-card amber h-100 p-3">
-                        <small class="text-secondary fw-semibold">PENYANGGA HIBURAN MALAM</small>
-                        <h5 class="fw-bold mt-1 mb-1">Gajahmungkur & Candisari</h5>
-                        <p class="small text-secondary mb-0">Pola sangat mengelompok (<em>highly clustered</em>) di
-                            sekitar pusat kota.</p>
+                    <div class="card-modern stat-card amber h-100 p-3">
+                        <small class="text-muted fw-bold">KETERPISAHAN WILAYAH</small>
+                        <h5 class="fw-bold mt-1 mb-1">Dissimilarity D = 0,33</h5>
+                        <p class="small text-secondary mb-0">100% <em>bar/club</em> (34 unit) hanya di 7 kecamatan inti;
+                            9 kecamatan pinggiran bernilai 0.</p>
                     </div>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <div class="card card-custom stat-card green h-100 p-3">
-                        <small class="text-secondary fw-semibold">KANTONG POPULASI SUBURBAN</small>
-                        <h5 class="fw-bold mt-1 mb-1">Ngaliyan, Pedurungan, Banyumanik</h5>
-                        <p class="small text-secondary mb-0">Populasi tinggi namun kepadatan hiburan malam relatif
-                            rendah.</p>
+                    <div class="card-modern stat-card green h-100 p-3">
+                        <small class="text-muted fw-bold">KORELASI SPEARMAN (n = 16)</small>
+                        <h5 class="fw-bold mt-1 mb-1">Hotel &amp; Kampus</h5>
+                        <p class="small text-secondary mb-0">Signifikan pada hotel (&rho; = 0,79 &amp; 0,58) dan kampus
+                            (&rho; = 0,55 &amp; 0,56); non-signifikan pada penduduk.</p>
                     </div>
                 </div>
             </div>
 
-            <div class="row g-4 align-items-stretch">
-                <div class="col-lg-6">
-                    <div class="card card-custom h-100 p-4">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h5 class="fw-bold mb-0"><i class="bi bi-bar-chart-line me-2 text-primary"></i>Perbandingan
-                                Kecamatan Utama</h5>
-                            <span class="badge bg-warning text-dark">Data Ilustratif</span>
+            <!-- 2 Grafik -->
+            <div class="row g-3 mb-4">
+                <div class="col-lg-8">
+                    <div class="card-modern h-100 p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                            <h6 class="fw-bold mb-0"><i class="bi bi-bar-chart-fill me-2 text-primary"></i>Perbandingan
+                                8 Kecamatan Utama</h6>
+                            <span class="badge bg-light text-dark border">Coffee Shop vs Bar/Club</span>
                         </div>
-                        <div style="position: relative; height: 300px;">
+                        <div style="position: relative; height: 290px;">
                             <canvas id="comparisonChart"></canvas>
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-6">
-                    <div class="card card-custom h-100 p-4">
+                <div class="col-lg-4">
+                    <div class="card-modern h-100 p-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h5 class="fw-bold mb-0"><i class="bi bi-table me-2 text-success"></i>Karakteristik Spasial
-                                Wilayah</h5>
-                            <span class="badge bg-secondary">Ringkasan Tematik</span>
+                            <h6 class="fw-bold mb-0"><i class="bi bi-pie-chart-fill me-2 text-danger"></i>Konsentrasi
+                                Bar/Club</h6>
+                            <span class="badge bg-light text-dark border">16 Kecamatan</span>
                         </div>
-                        <div class="table-responsive">
-                            <table class="table table-hover align-middle small mb-0 table-custom">
-                                <thead>
-                                    <tr>
-                                        <th>Kecamatan</th>
-                                        <th>Coffee Shop</th>
-                                        <th>Bar / Club</th>
-                                        <th>Karakteristik Utama</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td class="fw-semibold">Semarang Tengah</td>
-                                        <td><span class="badge bg-danger">Sangat Tinggi</span></td>
-                                        <td><span class="badge bg-danger">Sangat Tinggi</span></td>
-                                        <td>Inti CBD & pusat aglomerasi komersial</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-semibold">Semarang Selatan</td>
-                                        <td><span class="badge bg-warning text-dark">Tinggi</span></td>
-                                        <td><span class="badge bg-warning text-dark">Tinggi</span></td>
-                                        <td>Zona penyangga komersial & kuliner</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-semibold">Tembalang</td>
-                                        <td><span class="badge bg-warning text-dark">Tinggi</span></td>
-                                        <td><span class="badge bg-secondary">Rendah</span></td>
-                                        <td>Kawasan pendidikan & koridor akomodasi</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-semibold">Gajahmungkur & Candisari</td>
-                                        <td><span class="badge bg-info text-dark">Sedang</span></td>
-                                        <td><span class="badge bg-warning text-dark">Tinggi</span></td>
-                                        <td>Penyangga rekreasi malam & perbukitan</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-semibold">Pedurungan & Ngaliyan</td>
-                                        <td><span class="badge bg-info text-dark">Sedang</span></td>
-                                        <td><span class="badge bg-secondary">Rendah</span></td>
-                                        <td>Permukiman suburban & populasi padat</td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                        <div style="position: relative; height: 220px;">
+                            <canvas id="zoneChart"></canvas>
                         </div>
+                        <p class="small text-muted text-center mt-2 mb-0">
+                            7 kecamatan inti menampung 100% <em>bar/club</em>, sementara 9 kecamatan pinggiran bernilai
+                            0.
+                        </p>
                     </div>
+                </div>
+            </div>
+
+            <!-- Tabel Lengkap 16 Kecamatan (Otomatis dari GeoJSON) -->
+            <div class="card-modern p-4">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <div>
+                        <h6 class="fw-bold mb-0"><i class="bi bi-table me-2 text-success"></i>Rekapitulasi Lengkap 16
+                            Kecamatan Kota Semarang</h6>
+                        <small class="text-muted">Klik baris kecamatan untuk langsung menyorot wilayahnya di
+                            peta.</small>
+                    </div>
+                    <input type="text" id="tableSearchInput" class="form-control form-control-sm"
+                        style="max-width: 240px;" placeholder="Filter nama kecamatan...">
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover table-modern mb-0">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Kecamatan</th>
+                                <th class="text-center">Coffee Shop</th>
+                                <th class="text-center">Bar / Club</th>
+                                <th class="text-center">Hotel</th>
+                                <th class="text-center">Perguruan Tinggi</th>
+                                <th class="text-end">Penduduk BPS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fullTableBody">
+                            <tr>
+                                <td colspan="7" class="text-center text-muted py-4">Memuat data 16 kecamatan dari
+                                    GeoJSON...</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Referensi -->
+    <!-- 4. Referensi -->
     <section id="referensi" class="py-5 bg-white border-top">
         <div class="container">
-            <h2 class="fw-bold section-title mb-4">4. Daftar Referensi Jurnal Ilmiah</h2>
-            <div class="row g-4">
+            <h2 class="section-heading h3 mb-4">4. Referensi Utama &amp; Sumber Data</h2>
+            <div class="row g-3">
                 <div class="col-md-6">
-                    <div class="card card-custom h-100 p-4 border">
-                        <span class="badge bg-secondary mb-2 align-self-start">Sinta 2 - UNDIP</span>
-                        <h5 class="fw-bold">Jurnal Pembangunan Wilayah dan Kota (JPWK)</h5>
-                        <p class="small text-secondary mb-2">Departemen Perencanaan Wilayah dan Kota, Universitas
-                            Diponegoro.</p>
-                        <p class="small text-secondary mb-3"><strong>Relevansi:</strong> Analisis pola spasial, dinamika
-                            pemanfaatan ruang komersial, dan jaringan aksesibilitas jalan di Semarang.</p>
-                        <a href="https://ejournal.undip.ac.id/index.php/pwk" target="_blank"
-                            class="btn btn-outline-primary btn-sm mt-auto align-self-start">Akses Jurnal JPWK</a>
+                    <div class="card-modern h-100 p-4">
+                        <span class="badge bg-secondary mb-2">JDEP (2026)</span>
+                        <h6 class="fw-bold">Kurniawan, B. (2026)</h6>
+                        <p class="small text-secondary mb-2">Identifikasi kawasan strategis wisata kuliner berbasis
+                            analisis spasial dan <em>machine learning</em> di Kota Semarang. <em>Jurnal Dinamika Ekonomi
+                                Pembangunan</em>, 8: 61–82.</p>
+                        <a href="https://doi.org/10.14710/jdep.8.0.61-82" target="_blank"
+                            class="btn btn-outline-primary btn-sm">DOI Artikel</a>
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <div class="card card-custom h-100 p-4 border">
-                        <span class="badge bg-secondary mb-2 align-self-start">Sinta 2 - UNDIP</span>
-                        <h5 class="fw-bold">Jurnal Wilayah dan Lingkungan (JWL)</h5>
-                        <p class="small text-secondary mb-2">Lab. Pengembangan Wilayah dan Manajemen Lingkungan, UNDIP.
-                        </p>
-                        <p class="small text-secondary mb-3"><strong>Relevansi:</strong> Kajian aglomerasi ruang
-                            komersial perkotaan, konflik pemanfaatan lahan, dan interaksi aktivitas sosial-ekonomi
-                            berbasis SIG.</p>
-                        <a href="https://ejournal2.undip.ac.id/index.php/jwl" target="_blank"
-                            class="btn btn-outline-primary btn-sm mt-auto align-self-start">Akses Jurnal JWL</a>
+                    <div class="card-modern h-100 p-4">
+                        <span class="badge bg-dark mb-2">Applied Geography (2025)</span>
+                        <h6 class="fw-bold">Wood, J., Thanos, S., &amp; Nanda, A. (2025)</h6>
+                        <p class="small text-secondary mb-2">Deserts and hotspots: The evolution of centrality,
+                            accessibility, and socio-economic impacts in bar and restaurant location patterns.
+                            <em>Applied Geography</em>, 180: 103666.</p>
+                        <a href="https://doi.org/10.1016/j.apgeog.2025.103666" target="_blank"
+                            class="btn btn-outline-primary btn-sm">DOI Artikel</a>
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <div class="card card-custom h-100 p-4 border">
-                        <span class="badge bg-dark mb-2 align-self-start">Sinta 1 / Scopus - UNDIP</span>
-                        <h5 class="fw-bold">Geoplanning: Journal of Geomatics and Planning</h5>
-                        <p class="small text-secondary mb-2">Geomatics and Planning Laboratory, Universitas Diponegoro.
-                        </p>
-                        <p class="small text-secondary mb-3"><strong>Relevansi:</strong> Aplikasi pemodelan SIG tingkat
-                            lanjut (KDE, ANN, Spatial Autocorrelation) pada ruang publik dan komersial perkotaan.</p>
-                        <a href="https://ejournal2.undip.ac.id/index.php/geoplanning" target="_blank"
-                            class="btn btn-outline-primary btn-sm mt-auto align-self-start">Akses Jurnal Geoplanning</a>
+                    <div class="card-modern h-100 p-4">
+                        <span class="badge bg-dark mb-2">JRCS (2025)</span>
+                        <h6 class="fw-bold">Gao, F., et al. (2025)</h6>
+                        <p class="small text-secondary mb-2">Cafe geography tells how locations vary across retail
+                            models. <em>Journal of Retailing and Consumer Services</em>, 84: 104174.</p>
+                        <a href="https://doi.org/10.1016/j.jretconser.2024.104174" target="_blank"
+                            class="btn btn-outline-primary btn-sm">DOI Artikel</a>
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <div class="card card-custom h-100 p-4 border">
-                        <span class="badge bg-dark mb-2 align-self-start">Sinta 1 / Scopus - ITB</span>
-                        <h5 class="fw-bold">Journal of Regional and City Planning (JRCP)</h5>
-                        <p class="small text-secondary mb-2">Sekolah Arsitektur, Perencanaan dan Pengembangan Kebijakan,
-                            ITB.</p>
-                        <p class="small text-secondary mb-3"><strong>Relevansi:</strong> Teori spasial dan lokasi
-                            fasilitas rekreasi/hiburan modern perkotaan di Indonesia.</p>
-                        <a href="https://journals.itb.ac.id/index.php/jpwk" target="_blank"
-                            class="btn btn-outline-primary btn-sm mt-auto align-self-start">Akses Jurnal JRCP</a>
+                    <div class="card-modern h-100 p-4">
+                        <span class="badge bg-success mb-2">Sumber Data Primer &amp; Spasial</span>
+                        <h6 class="fw-bold">BIG, BPS Kota Semarang &amp; SiKENANG</h6>
+                        <p class="small text-secondary mb-2">Batas administrasi 16 kecamatan BIG (EPSG:32749), data
+                            penduduk BPS Kota Semarang (1.722.421 jiwa), serta direktori bar &amp; klub malam Dinas
+                            Kebudayaan dan Pariwisata Kota Semarang (SiKENANG).</p>
+                        <a href="https://sikenang.semarangkota.go.id/home/bar" target="_blank"
+                            class="btn btn-outline-primary btn-sm">Portal SiKENANG</a>
                     </div>
                 </div>
             </div>
@@ -516,9 +670,10 @@
     <!-- Footer -->
     <footer class="bg-dark text-white text-center py-4">
         <div class="container">
-            <p class="mb-1 fw-bold">&copy; 2026 Abdullah Faza — Universitas PGRI Semarang</p>
+            <p class="mb-1 fw-bold small">&copy; 2026 Abdullah Faza, Bambang Agus Herlambang, Ahmad Khoirul Anam —
+                Universitas PGRI Semarang</p>
             <small class="text-white-50">Analisis Spasial Perbandingan Persebaran Coffee Shop dan Bar/Club di Kota
-                Semarang</small>
+                Semarang Menggunakan Sistem Informasi Geografis</small>
         </div>
     </footer>
 
@@ -527,113 +682,121 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
-        // --- 1. PETA LEAFLET ---
+        // --- 1. INISIALISASI PETA & BASEMAP ---
         const map = L.map('leaflet-map', {
             center: [-7.0051, 110.4381],
             zoom: 12,
             zoomControl: true
         });
 
-        // Basemap OpenStreetMap (dibuat abu-abu bersih via CSS .leaflet-tile-pane)
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '&copy; OpenStreetMap contributors',
-            maxZoom: 19
-        }).addTo(map);
+        const basemaps = {
+            light: L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; OpenStreetMap &copy; CARTO',
+                maxZoom: 19
+            }),
+            dark: L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; OpenStreetMap &copy; CARTO',
+                maxZoom: 19
+            }),
+            satellite: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                attribution: 'Tiles &copy; Esri',
+                maxZoom: 19
+            }),
+            osm: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors',
+                maxZoom: 19
+            })
+        };
 
+        let activeBasemap = basemaps.light.addTo(map);
+        document.getElementById('basemapSelect').addEventListener('change', e => {
+            map.removeLayer(activeBasemap);
+            activeBasemap = basemaps[e.target.value].addTo(map);
+        });
+
+        // --- 2. KONFIGURASI TEMA & DATA ---
         const themeConfig = {
             coffee: {
                 file: 'coffeeshop.geojson',
-                field: null,
-                title: 'Sebaran Coffee Shop 2025',
-                subtitle: 'Warna dari jumlah terendah ke tertinggi per kecamatan.',
-                desc: '<strong>Deskripsi Tematik:</strong> Semarang Tengah berada pada kelas tertinggi (merah marun) sebagai pusat aglomerasi <em>coffee shop</em>, diikuti Semarang Selatan dan Tembalang.',
-                unit: 'lokasi'
+                title: 'Sebaran Coffee Shop',
+                subtitle: 'Total 235 unit tersebar di 16 kecamatan.',
+                desc: '<strong>Coffee Shop:</strong> Semarang Tengah tertinggi (59 unit; 11,06/km²), diikuti Semarang Selatan (34), Tembalang (23), Semarang Utara (20), dan Banyumanik (17).',
+                unit: 'unit'
             },
             bar: {
                 file: 'bar_club.geojson',
-                field: null,
-                title: 'Sebaran Bar/Club 2025',
-                subtitle: 'Warna menunjukkan tingkat pemusatan tempat hiburan malam.',
-                desc: '<strong>Deskripsi Tematik:</strong> Tempat hiburan malam sangat mengelompok di Semarang Tengah, didukung Semarang Selatan, Gajahmungkur, dan Candisari.',
-                unit: 'lokasi'
+                title: 'Sebaran Bar/Club',
+                subtitle: 'Total 34 unit di 7 kecamatan inti.',
+                desc: '<strong>Bar/Club:</strong> Seluruh 34 unit terpusat di Semarang Tengah (9), Semarang Selatan (8), Candisari (5), Gajahmungkur (5), Semarang Barat (3), Semarang Utara (3), dan Semarang Timur (1).',
+                unit: 'unit'
             },
             penduduk: {
                 file: 'penduduk.geojson',
-                field: null,
                 title: 'Data Penduduk BPS',
-                subtitle: 'Distribusi populasi penduduk per kecamatan di Kota Semarang.',
-                desc: '<strong>Deskripsi Tematik:</strong> Populasi terbesar terdistribusi di kecamatan suburban seperti Ngaliyan, Pedurungan, Tembalang, dan Banyumanik.',
+                subtitle: 'Total 1.722.421 jiwa.',
+                desc: '<strong>Penduduk BPS:</strong> Pola <em>hollow core</em> — memadat di Tembalang (204.865 jiwa), Pedurungan (198.452), Semarang Barat (149.357), Ngaliyan (147.797), dan Banyumanik (144.087).',
                 unit: 'jiwa'
             },
             hotel: {
                 file: 'hotel.geojson',
-                field: null,
-                title: 'Akomodasi Hotel 2025',
-                subtitle: 'Intensitas sebaran akomodasi hotel per kecamatan.',
-                desc: '<strong>Deskripsi Tematik:</strong> Koridor pusat kota, Tembalang, dan Pedurungan menjadi simpul utama akomodasi dan lintasan arteri.',
-                unit: 'hotel'
+                title: 'Akomodasi Hotel',
+                subtitle: 'Total 349 unit hotel & penginapan.',
+                desc: '<strong>Hotel:</strong> Memuncak di Semarang Tengah (80 unit) dan Semarang Barat (41), diikuti Tembalang (36), Banyumanik (33), dan Semarang Selatan (30).',
+                unit: 'unit'
             },
             kampus: {
                 file: 'perguruan_tinggi.geojson',
-                field: null,
-                title: 'Perguruan Tinggi 2025',
-                subtitle: 'Sebaran kampus dan kawasan pendidikan tinggi.',
-                desc: '<strong>Deskripsi Tematik:</strong> Konsentrasi perguruan tinggi di Tembalang, Semarang Tengah, dan Gunungpati mendorong pertumbuhan ruang ketiga.',
-                unit: 'kampus'
+                title: 'Perguruan Tinggi',
+                subtitle: 'Total 56 institusi pendidikan tinggi.',
+                desc: '<strong>Perguruan Tinggi:</strong> Terkonsentrasi di Gajahmungkur (12), Semarang Selatan (11), Pedurungan (8), Semarang Tengah (7), dan Tembalang (4).',
+                unit: 'institusi'
             }
         };
 
-        // Palet kontras tinggi (Kuning -> Oranye -> Merah -> Marun Gelap)
         const palette = ['#ffeda0', '#feb24c', '#fd8d3c', '#e31a1c', '#99000d', '#4d0006'];
         const labelsText = ['Paling rendah', 'Rendah', 'Agak rendah', 'Agak tinggi', 'Tinggi', 'Paling tinggi'];
         const geoCache = {};
+        const districtSummary = {}; // Gabungan 5 indikator per kecamatan
+        let layerByDistrict = {};
         let geojsonLayer = null;
+        let currentTheme = 'coffee';
 
         function getKecamatanName(props) {
-            const candidates = ['WADMKC', 'NAMOBJ', 'KECAMATAN', 'Kecamatan', 'kecamatan', 'NAME', 'Nama', 'NAMA'];
-            for (const key of candidates) {
-                if (props[key]) return props[key];
-            }
+            const keys = ['WADMKC', 'NAMOBJ', 'KECAMATAN', 'Kecamatan', 'kecamatan', 'NAME', 'Nama', 'NAMA'];
+            for (const k of keys) if (props[k]) return String(props[k]).trim();
             return 'Kecamatan';
         }
 
-        function getNumericValue(props, preferredField) {
-            if (preferredField && props[preferredField] !== undefined) {
-                const num = Number(props[preferredField]);
-                return isNaN(num) ? null : num;
-            }
-            const priorityKeys = ['NUMPOINTS', 'jumlah', 'JUMLAH', 'Jumlah', 'total', 'TOTAL', 'penduduk', 'PENDUDUK', 'Penduduk', 'jml', 'JML', 'nilai', 'count', 'COUNT'];
-            for (const key of priorityKeys) {
-                if (props[key] !== undefined && props[key] !== null && !isNaN(Number(props[key]))) {
-                    return Number(props[key]);
-                }
+        function getNumericValue(props) {
+            const priority = ['NUMPOINTS', 'jumlah', 'JUMLAH', 'Jumlah', 'total', 'TOTAL', 'penduduk', 'PENDUDUK', 'Penduduk', 'jml', 'JML', 'nilai', 'count', 'COUNT'];
+            for (const k of priority) {
+                if (props[k] !== undefined && props[k] !== null && !isNaN(Number(props[k]))) return Number(props[k]);
             }
             const ignore = ['OBJECTID', 'FID', 'ID', 'id', 'KDPKAB', 'KDPPUM', 'WADMKK', 'LUASWH', 'SHAPE_Area', 'SHAPE_Leng', 'Shape_Area', 'Shape_Leng'];
-            const numericKeys = Object.keys(props).filter(k => !ignore.includes(k) && props[k] !== null && props[k] !== '' && !isNaN(Number(props[k])));
-            if (numericKeys.length > 0) {
-                return Number(props[numericKeys[numericKeys.length - 1]]);
-            }
-            return null;
+            const nums = Object.keys(props).filter(k => !ignore.includes(k) && props[k] !== null && props[k] !== '' && !isNaN(Number(props[k])));
+            return nums.length ? Number(props[nums[nums.length - 1]]) : null;
         }
 
         function computeBreaks(values) {
             const valid = values.filter(v => v !== null && !isNaN(v)).sort((a, b) => a - b);
-            if (valid.length === 0) return [1, 2, 3, 4, 5];
-            const min = valid[0];
-            const max = valid[valid.length - 1];
+            if (!valid.length) return [1, 2, 3, 4, 5];
+            const min = valid[0], max = valid[valid.length - 1];
             if (min === max) return [min, min + 1, min + 2, min + 3, min + 4];
             const step = (max - min) / 6;
             return [1, 2, 3, 4, 5].map(i => Math.round(min + step * i));
         }
 
         function getColor(val, breaks) {
-            if (val === null || val === undefined || isNaN(val)) return '#ced4da';
+            if (val === null || val === undefined || isNaN(val)) return '#cbd5e1';
             for (let i = breaks.length - 1; i >= 0; i--) {
                 if (val > breaks[i]) return palette[i + 1];
             }
             return palette[0];
         }
 
+        const fmt = n => (n !== null && n !== undefined && !isNaN(n)) ? Number(n).toLocaleString('id-ID') : '-';
+
+        // Legend Control
         const legend = L.control({ position: 'bottomright' });
         legend.onAdd = function () {
             const div = L.DomUtil.create('div', 'legend-card');
@@ -643,7 +806,6 @@
         legend.addTo(map);
 
         function updateLegend(cfg, minVal, breaks) {
-            const fmt = n => Number(n).toLocaleString('id-ID');
             const ranges = [
                 `${fmt(minVal)} – ${fmt(breaks[0])}`,
                 `${fmt(breaks[0] + 1)} – ${fmt(breaks[1])}`,
@@ -652,117 +814,192 @@
                 `${fmt(breaks[3] + 1)} – ${fmt(breaks[4])}`,
                 `> ${fmt(breaks[4])}`
             ];
-            let html = `<h6>${cfg.title}</h6><div class="legend-subtitle">${cfg.subtitle}</div>`;
-            ranges.forEach((range, idx) => {
-                html += `
-                    <div class="legend-item">
-                        <span class="legend-color" style="background:${palette[idx]}"></span>
-                        <div>
-                            <strong>${range}</strong>
-                            <span class="legend-subtext">${labelsText[idx]}</span>
-                        </div>
-                    </div>`;
+            let html = `<h6>${cfg.title}</h6><div class="text-muted mb-2" style="font-size:10.5px">${cfg.subtitle}</div>`;
+            ranges.forEach((r, idx) => {
+                html += `<div class="legend-item"><span class="legend-color" style="background:${palette[idx]}"></span><div><strong>${r}</strong> <span class="text-muted">(${labelsText[idx]})</span></div></div>`;
             });
-            html += `
-                <div class="legend-item mt-2 pt-1 border-top">
-                    <span class="legend-color" style="background:#ced4da"></span>
-                    <div><strong>Tidak tersedia</strong></div>
-                </div>`;
             document.getElementById('map-legend-content').innerHTML = html;
         }
 
-        async function loadTheme(themeKey) {
-            const cfg = themeConfig[themeKey];
-            document.getElementById('map-desc').innerHTML = cfg.desc;
-
-            try {
-                if (!geoCache[themeKey]) {
-                    const res = await fetch(cfg.file);
-                    if (!res.ok) throw new Error(`Gagal memuat ${cfg.file}`);
-                    geoCache[themeKey] = await res.json();
-                }
-
-                const data = geoCache[themeKey];
-                const values = data.features.map(f => getNumericValue(f.properties, cfg.field));
-                const validValues = values.filter(v => v !== null);
-                const minVal = validValues.length ? Math.min(...validValues) : 0;
-                const breaks = computeBreaks(values);
-
-                updateLegend(cfg, minVal, breaks);
-                if (geojsonLayer) map.removeLayer(geojsonLayer);
-
-                geojsonLayer = L.geoJSON(data, {
-                    style: feature => ({
-                        fillColor: getColor(getNumericValue(feature.properties, cfg.field), breaks),
-                        weight: 1.5,
-                        opacity: 0.9,
-                        color: '#2c3e50',
-                        fillOpacity: 0.88
-                    }),
-                    onEachFeature: (feature, layer) => {
-                        const nama = getKecamatanName(feature.properties);
-                        const val = getNumericValue(feature.properties, cfg.field);
-                        const valText = val !== null ? `${val.toLocaleString('id-ID')} ${cfg.unit}` : 'Tidak tersedia';
-
-                        layer.bindTooltip(nama, {
-                            permanent: true,
-                            direction: 'center',
-                            className: 'kecamatan-label'
-                        });
-                        layer.bindPopup(`<strong>Kecamatan ${nama}</strong><br>${cfg.title}: <b>${valText}</b>`);
-                        layer.on({
-                            mouseover: e => e.target.setStyle({ weight: 3, color: '#000000', fillOpacity: 0.95 }),
-                            mouseout: e => geojsonLayer.resetStyle(e.target)
-                        });
-                    }
-                }).addTo(map);
-
-                map.fitBounds(geojsonLayer.getBounds(), { padding: [20, 20] });
-            } catch (err) {
-                console.error(err);
-                document.getElementById('map-desc').innerHTML =
-                    `<span class="text-danger"><strong>Gagal memuat ${cfg.file}.</strong> Pastikan file ada di folder yang sama dengan index.html.</span>`;
-            }
+        function updateDetailPanel(nama) {
+            const d = districtSummary[nama];
+            if (!d) return;
+            document.getElementById('detailTitle').textContent = `Kecamatan ${nama}`;
+            document.getElementById('detailSubtitle').textContent = 'Rekapitulasi 5 indikator spasial untuk wilayah terpilih.';
+            document.getElementById('detailCoffee').textContent = `${fmt(d.coffee)} unit`;
+            document.getElementById('detailBar').textContent = `${fmt(d.bar)} unit`;
+            document.getElementById('detailHotel').textContent = `${fmt(d.hotel)} unit`;
+            document.getElementById('detailKampus').textContent = `${fmt(d.kampus)} institusi`;
+            document.getElementById('detailPenduduk').textContent = `${fmt(d.penduduk)} jiwa`;
         }
 
+        function focusDistrict(nama) {
+            const target = layerByDistrict[nama];
+            if (!target) return;
+            map.fitBounds(target.getBounds(), { padding: [40, 40], maxZoom: 14 });
+            target.openPopup();
+            updateDetailPanel(nama);
+            document.getElementById('kecamatanSearch').value = nama;
+        }
+
+        function renderTheme(themeKey) {
+            currentTheme = themeKey;
+            const cfg = themeConfig[themeKey];
+            const data = geoCache[themeKey];
+            document.getElementById('map-desc').innerHTML = cfg.desc;
+            if (!data) return;
+
+            const values = data.features.map(f => getNumericValue(f.properties));
+            const validValues = values.filter(v => v !== null);
+            const minVal = validValues.length ? Math.min(...validValues) : 0;
+            const breaks = computeBreaks(values);
+
+            updateLegend(cfg, minVal, breaks);
+            if (geojsonLayer) map.removeLayer(geojsonLayer);
+            layerByDistrict = {};
+
+            geojsonLayer = L.geoJSON(data, {
+                style: feature => ({
+                    fillColor: getColor(getNumericValue(feature.properties), breaks),
+                    weight: 1.5,
+                    opacity: 0.9,
+                    color: '#1e293b',
+                    fillOpacity: 0.85
+                }),
+                onEachFeature: (feature, layer) => {
+                    const nama = getKecamatanName(feature.properties);
+                    const val = getNumericValue(feature.properties);
+                    layerByDistrict[nama] = layer;
+
+                    layer.bindTooltip(nama, { permanent: true, direction: 'center', className: 'kecamatan-label' });
+                    layer.bindPopup(`<strong>Kecamatan ${nama}</strong><br>${cfg.title}: <b>${fmt(val)} ${cfg.unit}</b>`);
+                    layer.on({
+                        mouseover: e => e.target.setStyle({ weight: 3, color: '#0f172a', fillOpacity: 0.95 }),
+                        mouseout: e => geojsonLayer.resetStyle(e.target),
+                        click: () => updateDetailPanel(nama)
+                    });
+                }
+            }).addTo(map);
+        }
+
+        function populateSearchAndTable() {
+            const names = Object.keys(districtSummary).sort((a, b) => (districtSummary[b].coffee || 0) - (districtSummary[a].coffee || 0));
+
+            // Dropdown pencarian
+            const select = document.getElementById('kecamatanSearch');
+            select.innerHTML = '<option value="">Cari &amp; fokus kecamatan...</option>' +
+                names.slice().sort().map(n => `<option value="${n}">${n}</option>`).join('');
+
+            // Tabel 16 Kecamatan
+            const tbody = document.getElementById('fullTableBody');
+            tbody.innerHTML = names.map((nama, idx) => {
+                const d = districtSummary[nama];
+                return `
+                    <tr data-district="${nama}">
+                        <td class="text-muted">${idx + 1}</td>
+                        <td class="fw-semibold">${nama}</td>
+                        <td class="text-center"><span class="badge bg-primary-subtle text-primary">${fmt(d.coffee)}</span></td>
+                        <td class="text-center"><span class="badge ${d.bar > 0 ? 'bg-danger-subtle text-danger' : 'bg-light text-muted border'}">${fmt(d.bar)}</span></td>
+                        <td class="text-center">${fmt(d.hotel)}</td>
+                        <td class="text-center">${fmt(d.kampus)}</td>
+                        <td class="text-end">${fmt(d.penduduk)}</td>
+                    </tr>`;
+            }).join('');
+
+            tbody.querySelectorAll('tr').forEach(row => {
+                row.addEventListener('click', () => {
+                    const nama = row.getAttribute('data-district');
+                    document.getElementById('peta-digital').scrollIntoView({ behavior: 'smooth' });
+                    setTimeout(() => focusDistrict(nama), 350);
+                });
+            });
+        }
+
+        // Muat semua 5 GeoJSON secara paralel
+        async function initAllData() {
+            const keys = Object.keys(themeConfig);
+            await Promise.all(keys.map(async key => {
+                try {
+                    const res = await fetch(themeConfig[key].file);
+                    if (!res.ok) throw new Error(themeConfig[key].file);
+                    const data = await res.json();
+                    geoCache[key] = data;
+                    data.features.forEach(f => {
+                        const nama = getKecamatanName(f.properties);
+                        if (!districtSummary[nama]) districtSummary[nama] = {};
+                        districtSummary[nama][key] = getNumericValue(f.properties);
+                    });
+                } catch (err) {
+                    console.error('Gagal memuat', key, err);
+                }
+            }));
+
+            renderTheme('coffee');
+            if (geojsonLayer) map.fitBounds(geojsonLayer.getBounds(), { padding: [20, 20] });
+            populateSearchAndTable();
+        }
+
+        // Event Listeners
         document.querySelectorAll('#mapThemeTabs button').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('#mapThemeTabs button').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
-                loadTheme(btn.getAttribute('data-theme'));
+                renderTheme(btn.getAttribute('data-theme'));
             });
         });
 
-        loadTheme('coffee');
+        document.getElementById('kecamatanSearch').addEventListener('change', e => {
+            if (e.target.value) focusDistrict(e.target.value);
+        });
 
-        // --- 2. GRAFIK CHART.JS ---
-        const ctx = document.getElementById('comparisonChart').getContext('2d');
-        new Chart(ctx, {
+        document.getElementById('resetZoomBtn').addEventListener('click', () => {
+            if (geojsonLayer) map.fitBounds(geojsonLayer.getBounds(), { padding: [20, 20] });
+            document.getElementById('kecamatanSearch').value = '';
+        });
+
+        document.getElementById('tableSearchInput').addEventListener('input', e => {
+            const q = e.target.value.toLowerCase();
+            document.querySelectorAll('#fullTableBody tr').forEach(tr => {
+                const name = (tr.getAttribute('data-district') || '').toLowerCase();
+                tr.style.display = name.includes(q) ? '' : 'none';
+            });
+        });
+
+        initAllData();
+
+        // --- 3. GRAFIK CHART.JS ---
+        new Chart(document.getElementById('comparisonChart').getContext('2d'), {
             type: 'bar',
             data: {
-                labels: ['Semarang Tengah', 'Semarang Selatan', 'Tembalang', 'Gajahmungkur', 'Candisari', 'Pedurungan'],
+                labels: ['S. Tengah', 'S. Selatan', 'Tembalang', 'S. Utara', 'Banyumanik', 'S. Barat', 'Gajahmungkur', 'Candisari'],
                 datasets: [
-                    {
-                        label: 'Coffee Shop (Ilustratif)',
-                        data: [65, 48, 45, 22, 20, 28],
-                        backgroundColor: '#1f4068',
-                        borderRadius: 6
-                    },
-                    {
-                        label: 'Bar / Club (Ilustratif)',
-                        data: [24, 15, 3, 12, 10, 2],
-                        backgroundColor: '#e43f5a',
-                        borderRadius: 6
-                    }
+                    { label: 'Coffee Shop', data: [59, 34, 23, 20, 17, 15, 13, 10], backgroundColor: '#1e293b', borderRadius: 6 },
+                    { label: 'Bar / Club', data: [9, 8, 0, 3, 0, 3, 5, 5], backgroundColor: '#e11d48', borderRadius: 6 }
                 ]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: { legend: { position: 'top' } },
-                scales: {
-                    y: { beginAtZero: true, title: { display: true, text: 'Jumlah Lokasi' } }
-                }
+                scales: { y: { beginAtZero: true, title: { display: true, text: 'Jumlah Unit' } } }
+            }
+        });
+
+        new Chart(document.getElementById('zoneChart').getContext('2d'), {
+            type: 'doughnut',
+            data: {
+                labels: ['7 Kecamatan Inti (34 unit)', '9 Kecamatan Pinggiran (0 unit)'],
+                datasets: [{
+                    data: [7, 9],
+                    backgroundColor: ['#e11d48', '#cbd5e1'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '65%',
+                plugins: { legend: { position: 'bottom' } }
             }
         });
     </script>
